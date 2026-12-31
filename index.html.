@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Neon Clicker</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  background: #100b20;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 50px 15px;
+}
+
+h1 { color: #c084fc; }
+
+.game {
+  max-width: 450px;
+  margin: auto;
+  padding: 30px;
+  background: #211638;
+  border: 2px solid #9333ea;
+  border-radius: 20px;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  margin: 25px 0;
+}
+
+.stat { font-size: 20px; }
+
+#clickBtn {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  border: 4px solid #d8b4fe;
+  background: #9333ea;
+  color: white;
+  font-size: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 30px #a855f7;
+}
+
+#clickBtn:active {
+  transform: scale(0.92);
+}
+
+#startBtn {
+  margin-top: 25px;
+  padding: 12px 25px;
+  background: #c084fc;
+  color: #160c25;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+p { color: #d8b4fe; }
+</style>
+</head>
+
+<body>
+
+<div class="game">
+  <h1>⚡ NEON CLICKER</h1>
+  <p>How fast can you click?</p>
+
+  <div class="stats">
+    <div class="stat">
+      <div>Score</div>
+      <h2 id="score">0</h2>
+    </div>
+    <div class="stat">
+      <div>Time</div>
+      <h2 id="time">20</h2>
+    </div>
+  </div>
+
+  <button id="clickBtn" disabled>CLICK!</button>
+
+  <br>
+  <button id="startBtn">START GAME</button>
+
+  <h3 id="message">Press START to play!</h3>
+  <p>Best score: <span id="best">0</span></p>
+</div>
+
+<script>
+let score = 0;
+let time = 20;
+let playing = false;
+let timer;
+
+let best = Number(localStorage.getItem("best") || 0);
+document.getElementById("best").textContent = best;
+
+const clickBtn = document.getElementById("clickBtn");
+const startBtn = document.getElementById("startBtn");
+
+startBtn.onclick = function() {
+  if (playing) return;
+
+  score = 0;
+  time = 20;
+  playing = true;
+
+  document.getElementById("score").textContent = score;
+  document.getElementById("time").textContent = time;
+  document.getElementById("message").textContent = "GO GO GO! 🔥";
+
+  clickBtn.disabled = false;
+  startBtn.disabled = true;
+
+  timer = setInterval(function() {
+    time--;
+    document.getElementById("time").textContent = time;
+
+    if (time <= 0) {
+      clearInterval(timer);
+      playing = false;
+      clickBtn.disabled = true;
+      startBtn.disabled = false;
+
+      document.getElementById("message").textContent =
+        "Game over! Your score: " + score;
+
+      if (score > best) {
+        best = score;
+        localStorage.setItem("best", best);
+        document.getElementById("best").textContent = best;
+      }
+    }
+  }, 1000);
+};
+
+clickBtn.onclick = function() {
+  if (!playing) return;
+
+  score++;
+  document.getElementById("score").textContent = score;
+};
+</script>
+
+</body>
+</html>
